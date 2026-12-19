@@ -1,0 +1,64 @@
+@import "tailwindcss";
+@source "./**/*.mjs";
+@source "../scripts/**/*.mjs";
+@theme {
+  --color-brand: #008ac7;
+  --color-brand-dark: #0075ae;
+  --color-ink: #1a2e39;
+  --color-muted: #617781;
+  --color-mist: #f5f8fa;
+  --color-line: #dce3e7;
+  --font-sans: "Segoe UI", Arial, sans-serif;
+}
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+  body { @apply m-0 bg-white font-sans text-ink antialiased; }
+  a, button, summary { -webkit-tap-highlight-color: transparent; @apply transition-colors duration-300; }
+  button, summary { cursor: pointer; }
+  :focus-visible { outline: 3px solid #008ac7; outline-offset: 5px; }
+  ::selection { background: #c8e7f5; color: #1a2e39; }
+}
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-7xl px-6 sm:px-10 lg:px-14; }
+  .eyebrow { @apply text-xs font-bold tracking-[0.16em] uppercase; }
+  .button { @apply inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white transition duration-300 hover:-translate-y-0.5 hover:bg-brand-dark hover:shadow-md active:translate-y-0 active:scale-[0.98]; }
+  .button-light { @apply inline-flex min-h-12 items-center justify-center gap-3 rounded-full border border-line bg-white px-6 py-3 text-sm font-semibold text-ink transition duration-300 hover:-translate-y-0.5 hover:border-brand hover:text-brand-dark active:translate-y-0 active:scale-[0.98]; }
+  .section-title { @apply text-3xl leading-tight font-semibold tracking-[-0.045em] sm:text-4xl lg:text-5xl; }
+  .lead { @apply text-base leading-8 text-muted sm:text-lg; }
+  .nav-link { @apply py-2 text-sm font-medium text-muted transition duration-300 hover:text-brand-dark; }
+  .feature-icon { @apply mb-6 flex size-11 items-center justify-center rounded-xl bg-sky-50 text-brand-dark; }
+  .prose-page h2 { @apply mt-10 mb-4 text-2xl font-semibold tracking-tight text-ink; }
+  .prose-page h3 { @apply mt-6 mb-3 text-lg font-semibold text-ink; }
+  .prose-page p { @apply my-4 leading-8 text-muted; }
+  .prose-page ul { @apply my-4 list-disc space-y-3 pl-6 leading-7 text-muted; }
+  .prose-page a { @apply text-brand-dark underline decoration-sky-200 underline-offset-4 hover:decoration-brand; }
+  .prose-page strong { @apply font-semibold text-ink; }
+  .faq { @apply border-b border-line py-5; }
+  .faq summary { @apply flex list-none items-center justify-between gap-6 text-base font-semibold; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: '+'; @apply text-2xl font-normal text-brand transition-transform duration-300; }
+  .faq[open] summary::after { transform: rotate(45deg); }
+  .faq p { @apply mt-4 max-w-3xl pr-8 text-sm leading-7 text-muted; }
+  .mock-nav { @apply flex w-full items-center gap-2 rounded-md px-3 py-2.5 text-left text-xs text-muted transition duration-300 hover:bg-white active:scale-[0.98]; }
+  .mock-nav[aria-selected="true"] { @apply bg-white font-semibold text-brand-dark shadow-sm; }
+  [data-release-download][aria-disabled="true"] { @apply pointer-events-none cursor-not-allowed opacity-50; }
+  .grid-paper { background-image: linear-gradient(#008ac70a 1px,transparent 1px),linear-gradient(90deg,#008ac70a 1px,transparent 1px); background-size: 40px 40px; }
+}
+.hero-glow { background: radial-gradient(ellipse at 85% 25%, #e4f4fb 0, transparent 55%); }
+.preview-window { box-shadow: 0 30px 80px -30px #1a2e3940, 0 2px 10px #1a2e3908; }
+.preview-scene { perspective: 1200px; }
+.preview-card { position: relative; transform-style: preserve-3d; transition: transform 300ms cubic-bezier(.22,.61,.36,1); }
+.preview-window { transition: box-shadow 300ms ease; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .preview-card { transform: rotateX(1deg) rotateY(-2deg); }
+  .preview-scene[data-tilting] .preview-card { transform: translateY(-6px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)); }
+  .preview-scene[data-tilting] .preview-window { box-shadow: 0 40px 90px -25px #1a2e3955, 0 4px 16px #008ac718; }
+}
+@supports (interpolate-size: allow-keywords) {
+  .faq { interpolate-size: allow-keywords; }
+  .faq::details-content { height: 0; overflow: clip; transition: height 300ms ease, content-visibility 300ms allow-discrete; }
+  .faq[open]::details-content { height: auto; }
+}
+.legal-sidebar a[aria-current="page"] { color: #0075ae; background: #eaf7fd; }
+[hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }

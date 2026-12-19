@@ -1,0 +1,19 @@
+{
+  "name": "venprox-site",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs && tailwindcss -i src/styles.css -o public/assets/site.css --minify && node scripts/finalize.mjs",
+    "preview": "node scripts/preview.mjs",
+    "check": "node scripts/check.mjs",
+    "check:publication": "node scripts/check.mjs --publication",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.0",
+    "acorn": "8.19.2",
+    "php-parser": "3.7.0",
+    "tailwindcss": "^4.1.0"
+  }
+}

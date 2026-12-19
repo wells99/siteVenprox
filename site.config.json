@@ -1,0 +1,17 @@
+{
+  "brand": "Venprox",
+  "supportEmail": "domuswmsystems@gmail.com",
+  "responsibleName": "Wellington Matos da Silva",
+  "origin": "",
+  "googleDrivePublic": false,
+  "whatsappNumber": "5585994306038",
+  "whatsappMessage": "Gostaria de mais informações sobre o Venprox",
+  "activationMessage": "Olá! Gostaria de solicitar a ativação do Venprox para a minha loja.",
+  "release": {
+    "version": "0.2.1",
+    "file": "Venprox-0.2.1-20261218.exe",
+    "bytes": 187834752,
+    "sha256": "1e8ba21c637dc0a9cfc15b7f75e0a6e20bb7b1b213b84cfbafc15ff3ab330b30",
+    "signed": false
+  }
+}
