@@ -18,6 +18,7 @@ A identidade visual acompanha o aplicativo. O nome **Venprox** combina o início
 | Estilização | Tailwind CSS compilado, com recursos visuais locais |
 | Interações | JavaScript nativo para navegação, abas e efeitos de movimento |
 | Distribuição | PHP para seleção dos instaladores e consulta de metadados |
+| Métricas | Cloudflare Web Analytics nas páginas públicas |
 | Ferramentas locais | Node.js para geração, compilação, prévia e verificações |
 
 A combinação de páginas estáticas com um componente PHP mantém a implantação compatível com hospedagem compartilhada, sem banco de dados ou processo Node.js em produção.
